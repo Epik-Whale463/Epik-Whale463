@@ -1,102 +1,56 @@
-# Rama Charan
+Hi, I'm Rama Charan
 
-**Applied AI Engineer** · Bengaluru, India  
-I build AI systems at the point where models meet software: **evaluation, reliability, multilingual NLP, and the backend that makes them usable.**
+Engineer at Kuku, Bengaluru. I work on the AI voice pipeline there, adding APIs, fixing what breaks, and lately the voice regeneration API.
 
----
+What I care about most right now is inference: getting models to run fast, cheap and reliably once they leave the notebook.
 
-### The kind of problems I like
+KV caches, batching, quantization, serving.
 
-```text
-A model works once       → Can we make it work repeatedly?
-An evaluation looks good → Are we measuring the right thing?
-A prototype works        → Can someone actually use it?
-```
+Most of what I've built so far has been about making models fit somewhere they weren't meant to fit, and I'm going deeper into that on purpose.
 
-I gravitate toward the less glamorous parts of applied AI: designing useful evaluations, tracing failure modes, reducing latency, integrating tools, and shipping systems that hold up outside a notebook.
+Making models fit
 
-## Selected work
+FlowOSS, dictation that never leaves your machine · Rust · Tauri · sherpa-onnx
+A desktop dictation app that strips silence with Silero VAD, transcribes on-device with an INT8 Parakeet model and types the text into whatever window has focus. No server, no cloud. Modular Rust workspace, packaged for Windows and Ubuntu/GNOME.
 
-### 01 / Evaluating a voice agent, not just demoing one
-**Voice Agent Evaluation** · LiveKit · τ-bench Retail · Deepgram · Python
+SDXL on a 16 GB T4 · PyTorch · Diffusers · LoRA · bitsandbytes
+Fine-tuned SDXL into a Naruto style at 1024×1024 on a card that shouldn't handle it. Precomputed VAE latents and CLIP embeddings, 8-bit AdamW, gradient checkpointing, mixed precision. The result is a 93 MB LoRA, 1.8% of the 2.57B model, trained in about 2.75 hours.
 
-Built a retail voice agent against the **official τ-bench environment**, keeping its tool layer unchanged. Froze a baseline, identified three reproducible failure patterns, and tested one general prompt revision against the regression suite rather than patching individual tasks.
+Local LLMs with llama.cpp on a 24 GB M4 Mac, which is how I got hooked on the serving side in the first place.
 
-| What I measured | Result |
-| :-- | :-- |
-| Speech on progressive-disclosure tasks | **375 → 199 words** (~47% less) |
-| Multi-item transaction plan | **Correct $107.09 net charge** |
-| Spoken personal information | **Eliminated across 8 evaluated scenarios** |
+Making models behave
 
-The interesting part wasn't making the agent sound smarter. It was making it **say less, preserve task correctness, and avoid speaking sensitive information** under repeatable tests.
+Evaluating a voice agent, not just demoing it · LiveKit · τ-bench Retail · Deepgram
+I built a retail voice agent on the official τ-bench environment and left its tool layer alone, so any change in behaviour was mine to explain. Froze a baseline, found three failures that kept repeating, and tested one general prompt fix against the whole regression suite instead of patching tasks.
 
-### 02 / Fine-tuning image generation within 16 GB VRAM
-**SDXL Naruto Style Fine-Tune** · PyTorch · Diffusers · LoRA · bitsandbytes
+It went from 375 to 199 words on long tasks, still got a multi-item order right to the cent ($107.09), and stopped reading personal details aloud in all 8 scenarios.
 
-Fine-tuned SDXL for a Naruto-inspired visual style on a **T4 (16 GB)**. Used precomputed VAE latents and CLIP embeddings, 8-bit AdamW, gradient checkpointing, and mixed precision to train at **1024 × 1024** without running out of memory.
+It didn't get smarter. It got quieter and safer, and that was the point.
 
-```text
-SDXL base parameters    2.57B
-Trainable LoRA weights  46.4M  (1.78%)
-Adapter checkpoint      93 MB
-GPU training time       ~2.75 hours
-```
+Before Kuku
 
-A small adapter, not a new foundation model: the goal was to adapt style while retaining the base model's broader capabilities.
+Pratilipi · AI/ML Engineer Intern · Feb, Jun 2026
+Redesigned Setu, an LLM pipeline adapting stories across 12 Indian languages, and built the seven-part benchmark we judged it with: 58% fewer defects at ~$0.27 a chapter. Shipped an author-abandonment classifier on AWS (90.5% on Hindi, held up on Kannada with zero Kannada training data, ~6,000 reviews a day). Cut translation time from 43 to 20 minutes, mostly by finding one bad async database session.
 
-### 03 / Speech recognition that stays on your machine
-**FlowOSS — Local-first Dictation** · Rust · Tauri · sherpa-onnx · Parakeet · Silero VAD
+AI4Bharat, IIT Madras · Full Stack AI Intern · Oct 2025, Feb 2026
+Moved 10 apps off a shared database onto tenant isolation on GCP, and shipped a multi-model text-to-speech workflow end to end.
 
-Built a desktop dictation MVP that captures audio, removes silence with VAD, transcribes **on-device** using an INT8 Parakeet model, and inserts the result into the active application.
+Older things
 
-The app is organized as a modular Rust workspace, with components for the CLI/daemon, tray, overlay, settings, model downloads, and selected-text assistance. Built platform adapters and packaging scripts for **Windows and Ubuntu/GNOME**.
+- KhetAI (github.com/Epik-Whale463/Capital-One_KhetAI): farming assistant routing across six live tools, tested with 10 farmers near my college.
 
----
+- SpeechT5 Telugu TTS (huggingface.co/Epikwhale/speecht5_finetuned_telugu_charan): 8,576 samples, 600+ downloads. Loss-only eval, and the model card says so.
 
-## Previously, in production
+Tools
 
-**Pratilipi** · AI/ML Engineer Intern · Feb–Jun 2026
+Python · Rust · TypeScript · FastAPI · PyTorch · Hugging Face · Diffusers · LoRA · bitsandbytes · llama.cpp · sherpa-onnx · LiveKit · AWS · GCP · Docker · PostgreSQL
 
-- **Setu:** Redesigned a literary-adaptation LLM pipeline for work across **12 Indian languages**. Recorded **58% fewer adaptation defects** at approximately **$0.27/chapter**, evaluated with a seven-dimension quality benchmark I designed.
-- **Content classification:** Took an author-abandonment classifier to production on AWS: **90.5% accuracy on Hindi data**, with Kannada applicability despite no Kannada training examples; approximately **6,000 reviews/day**.
-- **Performance:** Reduced translation turnaround **43 → 20 minutes** through parallel execution and an async database-session fix.
-- **Platform engineering:** Addressed excessive auth-token requests through a Backend-for-Frontend caching approach; implemented scoped machine-to-machine access and cost tracking for a cross-team translation integration.
+B.Tech AI & ML, VVIT, 2026 (8.5 CGPA) · AWS Certified AI Practitioner · NPCI Bharat AI Quest 2025 finalist · ISRO BAH 2025 top 140
 
-**AI4Bharat / IIT Madras** · Full Stack AI Intern · Oct 2025–Feb 2026
+Working on inference, voice or evals? I'd love to talk: rama.charan.official@gmail.com
 
-- Migrated **10 consumer apps** from a shared database design to tenant-isolated routing, data, auth, and onboarding on GCP.
-- Shipped a multi-model **text-to-speech workflow** spanning API, backend batch orchestration, and UI controls.
+for it to really say inference, you need one inference project in there.
 
-<details>
-<summary><strong>More experiments and earlier projects</strong></summary>
+a small vLLM benchmark with real tokens/sec and latency numbers is the first thing a voicy-type reader would look for
 
-<br>
-
-- **[KhetAI](https://github.com/Epik-Whale463/Capital-One_KhetAI)** — Agricultural query assistant with intent routing across six live tools. Tested with 10 farmers near my college and packaged as an Android APK.
-- **[SpeechT5 Telugu TTS](https://huggingface.co/Epikwhale/speecht5_finetuned_telugu_charan)** — Fine-tuned on 8,576 Telugu samples, using transliteration to work with an English-oriented tokenizer. Validation loss **0.67 → 0.45**; 600+ model downloads. *Only loss-based evaluation was performed; see the model card for limitations.*
-
-</details>
-
-## My toolkit
-
-| | |
-| :-- | :-- |
-| **Languages & backend** | Python, TypeScript, Rust, FastAPI, SQLAlchemy, async Python |
-| **AI & evaluation** | PyTorch, Hugging Face, scikit-learn, LangGraph, tool use, RAG, LLM evals |
-| **Speech & generation** | LiveKit, Deepgram, Diffusers, LoRA, sherpa-onnx |
-| **Cloud & data** | AWS, GCP, Docker, PostgreSQL, MySQL, MongoDB, Qdrant, FAISS |
-
-<details>
-<summary><strong>Background and recognition</strong></summary>
-
-<br>
-
-**B.Tech, Artificial Intelligence & Machine Learning** · VVIT · 2026 · 8.5 CGPA  
-AWS Certified AI Practitioner · NPCI Bharat AI Quest 2025 finalist · ISRO Bharatiya Antariksha Hackathon 2025 shortlist (top 140 teams)
-
-</details>
-
----
-
-**Currently interested in:** applied AI engineering, agent reliability, evaluation systems, multilingual AI, and local-first ML tools.  
-**Reach me:** [rama.charan.official@gmail.com](mailto:rama.charan.official@gmail.com)
+before you post, two lines need your call: is the voice regeneration bit ok to say publicly, and is flowoss done or still in progress?
