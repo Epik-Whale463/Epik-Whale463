@@ -48,9 +48,3 @@ Python · Rust · TypeScript · FastAPI · PyTorch · Hugging Face · Diffusers 
 B.Tech AI & ML, VVIT, 2026 (8.5 CGPA) · AWS Certified AI Practitioner · NPCI Bharat AI Quest 2025 finalist · ISRO BAH 2025 top 140
 
 Working on inference, voice or evals? I'd love to talk: rama.charan.official@gmail.com
-
-for it to really say inference, you need one inference project in there.
-
-a small vLLM benchmark with real tokens/sec and latency numbers is the first thing a voicy-type reader would look for
-
-before you post, two lines need your call: is the voice regeneration bit ok to say publicly, and is flowoss done or still in progress?
